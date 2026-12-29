@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1688e8" />
+  <title>Para Renata ✨🧸</title>
+  <style>
+    :root {
+      --blue: #1688e8;
+      --blue-dark: #07539b;
+      --blue-light: #dff3ff;
+      --pink: #ff4d9d;
+      --yellow: #ffe15a;
+      --ink: #10233f;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 225, 90, 0.62), transparent 30%),
+        radial-gradient(circle at 88% 20%, rgba(255, 77, 157, 0.28), transparent 32%),
+        linear-gradient(135deg, #1688e8 0%, #59b9ff 48%, #c8efff 100%);
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .hero,
+    .card,
+    footer {
+      border: 3px solid var(--ink);
+      background: var(--white);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .hero {
+      margin-bottom: 24px;
+      padding: 36px 20px 30px;
+      border-radius: 28px;
+      box-shadow: 7px 7px 0 var(--ink);
+      text-align: center;
+    }
+
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 0.9rem;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .sticker-top {
+      margin-bottom: 14px;
+      transform: rotate(-3deg);
+      background: var(--yellow);
+    }
+
+    .sticker-blue {
+      transform: rotate(3deg);
+      background: var(--blue-light);
+    }
+
+    .sticker-pink {
+      transform: rotate(-3deg);
+      background: #ffd1e6;
+    }
+
+    .sticker-yellow {
+      transform: rotate(2deg);
+      background: var(--yellow);
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      color: var(--blue-dark);
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    .subtitle {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .sticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .card {
+      position: relative;
+      margin-bottom: 22px;
+      padding: 22px;
+      border-radius: 24px;
+    }
+
+    .card h2 {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--yellow);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .msg-text {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border: 2px dashed var(--blue-dark);
+      border-radius: 16px;
+      background: var(--blue-light);
+      font-size: 1.08rem;
+      font-weight: 500;
+    }
+
+    .msg-text.is-changing {
+      animation: message-in 450ms ease both;
+    }
+
+    button {
+      padding: 11px 18px;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      background: var(--blue-dark);
+      box-shadow: 4px 4px 0 var(--ink);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    button:hover {
+      transform: translate(-1px, -1px);
+      background: var(--pink);
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: 4px;
+    }
+
+    .grid-stickers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: 14px;
+    }
+
+    .mini-sticker {
+      padding: 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 700;
+    }
+
+    .s1 { transform: rotate(-1.5deg); background: #ffd1e6; }
+    .s2 { transform: rotate(1.5deg); background: var(--blue-light); }
+    .s3 { transform: rotate(-1deg); background: #fff3b0; }
+
+    .mini-sticker span {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.5rem;
+    }
+
+    .timeline-item {
+      margin-bottom: 14px;
+      padding: 4px 0 4px 14px;
+      border-left: 4px solid var(--blue);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-date {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 2px 8px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--blue-light);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .bear-pop {
+      position: fixed;
+      z-index: 2;
+      pointer-events: none;
+      font-size: 2rem;
+      animation: bear-float 1.25s ease-out forwards;
+    }
+
+    @keyframes message-in {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bear-float {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.5) rotate(-12deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), -115px) scale(1.25) rotate(12deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="sticker sticker-top">🧸💙 UM CANTINHO FEITO PRA VOCÊ</div>
+      <h1>PARA RENATA 💙✨</h1>
+      <p class="subtitle">Um pedacinho azul do meu carinho, com sorrisos e ursinhos pra você!</p>
+
+      <div class="sticker-row" aria-label="Adesivos especiais">
+        <span class="sticker sticker-blue">🧸 azul é a sua cara</span>
+        <span class="sticker sticker-pink">💗 feito com carinho</span>
+        <span class="sticker sticker-yellow">✨ minha pessoa favorita</span>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="recadinho-title">
+      <h2 id="recadinho-title">💌 Recadinho meu pra você</h2>
+      <p class="msg-text" id="msg-renata" aria-live="polite" aria-atomic="true">
+        Renata, se eu fosse o Gumball, você seria minha Penny: a pessoa que faz qualquer aventura valer a pena 💙
+      </p>
+      <button type="button" id="trocar-msg">Outro recadinho 🧸</button>
+    </section>
+
+    <section class="card" aria-labelledby="adesivos-title">
+      <h2 id="adesivos-title">🏷️ Coisinhas que me lembram você</h2>
+      <div class="grid-stickers">
+        <div class="mini-sticker s1">
+          <span aria-hidden="true">🧸💗</span>
+          Seu jeitinho fofo sempre melhora meu humor.
+        </div>
+        <div class="mini-sticker s2">
+          <span aria-hidden="true">💬💙</span>
+          Eu podia ficar horas conversando com você.
+        </div>
+        <div class="mini-sticker s3">
+          <span aria-hidden="true">✨😊</span>
+          Você é uma das partes mais bonitas dos meus dias.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="lembrancas-title">
+      <h2 id="lembrancas-title">📌 Nosso mural de lembranças</h2>
+      <div class="timeline-item">
+        <div class="tag-date">🧸 O começo</div>
+        <p>Escreva aqui o dia em que vocês se conheceram ou a primeira conversa marcante.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="tag-date">💙 Um dia especial</div>
+        <p>Coloque aqui aquele passeio, lanche ou rolê que virou história favorita.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="tag-date">✨ Próximas aventuras</div>
+        <p>Escreva o que vocês ainda querem fazer juntos nos próximos meses.</p>
+      </div>
+    </section>
+
+    <footer>Feito por mim, com muito carinho pra você, Renata 🧸💙</footer>
+  </main>
+
+  <script>
+    const recados = [
+      "Renata, se eu fosse o Gumball, você seria minha Penny: a pessoa que faz qualquer aventura valer a pena 💙",
+      "Você não é a Penny, mas deixou meu coração igual ao do Gumball: todo bobo quando te vê 🧸",
+      "Se Elmore fosse nosso destino, eu ainda ia escolher me perder só pra passear mais um pouco com você ✨",
+      "Acho que descobri meu superpoder: sorrir toda vez que chega uma mensagem sua 💗",
+      "Renata, você é mais encantadora que qualquer confusão do Gumball — e olha que ele se mete em cada uma! 😄",
+      "Se eu fosse o Gumball, nem precisava de uma aventura maluca: um encontro com você já seria meu episódio favorito 💙"
+    ];
+
+    let atual = 0;
+    const msgEl = document.getElementById("msg-renata");
+    const btnEl = document.getElementById("trocar-msg");
+
+    btnEl.addEventListener("click", () => {
+      atual = (atual + 1) % recados.length;
+      msgEl.classList.remove("is-changing");
+      void msgEl.offsetWidth;
+      msgEl.textContent = recados[atual];
+      msgEl.classList.add("is-changing");
+
+      const bounds = btnEl.getBoundingClientRect();
+      const bear = document.createElement("span");
+      bear.className = "bear-pop";
+      bear.setAttribute("aria-hidden", "true");
+      bear.textContent = "🧸";
+      bear.style.left = `${bounds.left + bounds.width / 2}px`;
+      bear.style.top = `${bounds.top}px`;
+      bear.style.setProperty("--drift", `${Math.round(Math.random() * 100 - 50)}px`);
+      document.body.appendChild(bear);
+      bear.addEventListener("animationend", () => bear.remove(), { once: true });
+    });
+  </script>
+</body>
+</html>
